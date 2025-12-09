@@ -1,0 +1,152 @@
+---
+title: Troubleshooting Common Issues
+description: Resolve frequent challenges in Klenzaa operations, from setup errors to workflow disruptions.
+---
+
+## Quick Fixes Overview
+
+Encounter issues with your Klenzaa account? Start here with common solutions organized by category. Select the problem matching your situation to jump to detailed steps.
+
+<Columns cols={3}>
+  <Card title="Account & Login" icon="user" href="#account-login">
+    Fix authentication errors and access problems.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Resolve connection failures with external services.
+  </Card>
+  <Card title="Task Management" icon="check-square" href="#task-management">
+    Handle workflow disruptions and task errors.
+  </Card>
+</Columns>
+
+## Account and Login Problems
+
+Login failures often stem from cached credentials or network restrictions. Follow these steps to regain access.
+
+<Steps>
+  <Step title="Clear Browser Cache" icon="trash-2">
+    Open your browser settings and clear cookies and cache for the last 7 days.
+
+    <Tabs>
+      <Tab title="Chrome" icon="chrome">
+        Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Delete</kbd>, select "Cookies and other site data", then clear.
+      </Tab>
+      <Tab title="Firefox" icon="firefox">
+        Go to Privacy & Security > Cookies and Site Data > Clear Data.
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Reset Password" icon="key">
+    Visit the Klenzaa login page and click "Forgot Password?". Enter your email to receive a reset link.
+  </Step>
+  <Step title="Check Account Status" icon="shield">
+    Log in via incognito mode. If blocked, contact support at support@klenzaa.com with your account ID.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication (2FA) after resolving issues to prevent future lockouts.
+</Callout>
+
+## Integration Failures
+
+Klenzaa integrates with tools like Airbnb, Vrbo, and Stripe. Failures usually involve invalid credentials or mismatched endpoints.
+
+### Common Setup Errors
+
+| Error Code | Description | Quick Fix |
+|------------|-------------|-----------|
+| `INT-401` | Unauthorized | Update `{API_KEY}` in settings |
+| `INT-404` | Endpoint not found | Verify platform URL |
+| `INT-500` | Server error | Retry after 5 minutes |
+
+<Expandable title="Advanced Integration Debug" default-open="false">
+  Enable debug mode in your Klenzaa dashboard under Settings > Integrations > Advanced.
+
+  Use this API call to test connectivity:
+
+  <CodeGroup tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://api.klenzaa.com/v1/integrations/test \
+    -H "Authorization: Bearer {YOUR_API_KEY}" \
+    -H "Content-Type: application/json" \
+    -d '{"platform": "airbnb", "propertyId": "prop_12345"}'
+  ```
+  ```javascript
+  const response = await fetch('https://api.klenzaa.com/v1/integrations/test', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      platform: 'airbnb',
+      propertyId: 'prop_12345'
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ```
+  </CodeGroup>
+
+  Expect a `{"status": "connected"}` response for success.
+</Expandable>
+
+<Callout kind="alert" kind="warning">
+  Never expose your `{API_KEY}` in client-side code or public repositories.
+</Callout>
+
+## Task Management Errors
+
+Tasks for cleaning, inspections, or repairs may fail due to assignee conflicts or inventory shortages.
+
+### Resolving Stuck Tasks
+
+1. Navigate to Dashboard > Tasks > All.
+2. Filter by "Failed" status.
+3. For each task, select "Retry" or reassign via the action menu.
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+  ```javascript
+  // Fetch failed tasks
+  const tasks = await fetch('https://api.klenzaa.com/v1/tasks?status=failed', {
+    headers: { 'Authorization': 'Bearer {API_KEY}' }
+  }).then(r => r.json());
+  ```
+  ```bash
+  curl "https://api.klenzaa.com/v1/tasks?status=failed" \
+    -H "Authorization: Bearer {API_KEY}"
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "tasks": [
+      {
+        "id": "task_789",
+        "type": "cleaning",
+        "status": "failed",
+        "error": "Assignee unavailable"
+      }
+    ]
+  }
+  ```
+</Response>
+
+```mermaid
+graph TD
+    A[Task Created] --> B{Assignee Available?}
+    B -- No --> C[Mark Failed]
+    B -- Yes --> D[Complete Task]
+    C --> E[Retry or Reassign]
+    E --> B
+```
+
+If issues persist, check inventory levels under Assets > Inventory. Low stock on supplies like linens triggers auto-pauses.
+
+<Callout kind="success">
+  Regularly sync your calendar to avoid overlapping tasks.
+</Callout>
+
+These steps resolve 90% of issues. For persistent problems, provide logs from the dashboard export feature when contacting support.

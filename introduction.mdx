@@ -1,0 +1,104 @@
+---
+title: Welcome to Klenzaa
+description: Klenzaa is a comprehensive platform for short-term rental (STR) operations, integrating cleaning, inspections, repairs, and inventory management to ensure property readiness and streamline host workflows.
+---
+
+## Overview
+
+Klenzaa empowers short-term rental hosts with a unified platform that handles cleaning schedules, property inspections, repair requests, and inventory tracking. You gain end-to-end control over your rental assets, blending real-world logistics with smart automation. Properties stay guest-ready, reducing downtime and boosting revenue.
+
+<Callout kind="success">
+Klenzaa guarantees property readiness or you don't pay—our core promise to hosts.
+</Callout>
+
+## Key Benefits
+
+Unlock efficiency with these core advantages tailored for STR hosts.
+
+<Columns cols={3}>
+  <Card title="Automated Scheduling" icon="calendar" href="/docs/scheduling">
+    Assign cleanings and inspections automatically based on booking calendars. Integrate with Airbnb, Vrbo, and Booking.com seamlessly.
+  </Card>
+  <Card title="Real-Time Inventory" icon="package" href="/docs/inventory">
+    Track linens, amenities, and supplies across all properties. Get low-stock alerts to prevent guest complaints.
+  </Card>
+  <Card title="Instant Repairs" icon="wrench" href="/docs/repairs">
+    Log issues with photos and dispatch vetted technicians. Monitor progress until resolution.
+  </Card>
+</Columns>
+
+## High-Level Architecture
+
+Klenzaa uses a modular architecture that connects your properties, teams, and calendars.
+
+```mermaid
+graph TD
+    A[Your Properties] --> B[Cleaning Teams]
+    A --> C[Inspectors]
+    A --> D[Repair Network]
+    E[Marketplace Calendars<br/>Airbnb, Vrbo] --> F[Klenzaa Core]
+    F --> B
+    F --> C
+    F --> D
+    G[Hosts Dashboard] --> F
+    H[Mobile App] --> F
+```
+
+This flow ensures tasks trigger automatically from bookings, with full visibility for you.
+
+## Quick Start Workflow
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Connect Calendars" icon="link">
+    Link your Airbnb, Vrbo, or other marketplace accounts to import bookings automatically.
+  </Step>
+  <Step title="Onboard Teams" icon="users">
+    Add your cleaners, inspectors, and repair partners. Set availability and rates.
+  </Step>
+  <Step title="Set Rules" icon="settings">
+    Define automation rules, like post-checkout cleanings within `{2}` hours.
+  </Step>
+  <Step title="Launch" icon="rocket">
+    Monitor your first property from the dashboard. Scale as needed.
+  </Step>
+</Steps>
+
+## Integrations and API
+
+Extend Klenzaa with custom tools via our REST API.
+
+<Tabs>
+  <Tab title="JavaScript" icon="code">
+    ```javascript
+    const klenzaa = require('klenzaa-sdk');
+
+    const client = new klenzaa.Client({ apiKey: 'your-api-key' });
+    const tasks = await client.tasks.list({ propertyId: 'prop_123' });
+    console.log(tasks);
+    ```
+  </Tab>
+  <Tab title="Python" icon="python">
+    ```python
+    import klenzaa
+
+    client = klenzaa.Client(api_key="your-api-key")
+    tasks = client.tasks.list(property_id="prop_123")
+    print(tasks)
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Common Questions" default-open="false">
+### What makes Klenzaa different?
+Unlike fragmented tools, Klenzaa unifies all operations in one dashboard with AI-driven predictions for maintenance.
+
+### Is there a free trial?
+Yes, start with 14 days free—no credit card required.
+
+### How secure is my data?
+We use enterprise-grade encryption and comply with GDPR and CCPA.
+</Expandable>
+
+Ready to optimize your STR business? <Card title="Get Started" icon="zap" href="/docs/quickstart" horizontal>Launch your first property today.</Card>

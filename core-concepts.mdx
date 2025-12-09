@@ -1,0 +1,105 @@
+---
+title: Core Concepts in Klenzaa
+description: Explore the foundational elements of Klenzaa, including its unified management of logistics and automation for STR assets.
+---
+
+## Overview
+
+Klenzaa provides you with end-to-end control over your short-term rental (STR) properties. You manage cleaning, inspections, repairs, and inventory through a unified platform that combines real-world logistics with smart automation. This ensures your properties stay guest-ready while minimizing manual effort.
+
+<Columns cols={3}>
+  <Card title="Cleaning & Scheduling" icon="spray-can" href="/docs/cleaning">
+    Automate task assignment and track completion in real time.
+  </Card>
+  <Card title="Inspections & Checks" icon="check-circle" href="/docs/inspections">
+    Perform quality assurance with mobile checklists and photo uploads.
+  </Card>
+  <Card title="Repairs & Inventory" icon="wrench" href="/docs/repairs">
+    Track maintenance issues and manage stock levels seamlessly.
+  </Card>
+</Columns>
+
+## Cleaning and Task Scheduling
+
+You schedule cleaning tasks based on checkout times, guest arrivals, or custom triggers. Klenzaa automatically assigns cleaners from your network, sends notifications, and updates status as tasks complete.
+
+<Steps>
+  <Step title="Create Task" icon="plus">
+    Select a property and set the time window for cleaning.
+  </Step>
+  <Step title="Assign Cleaner" icon="users">
+    Choose from available team members or let automation match based on location and skills.
+  </Step>
+  <Step title="Track Progress" icon="map-pin">
+    Monitor real-time updates via the dashboard or mobile app.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable geofencing to auto-confirm task completion when cleaners arrive and leave the property.
+</Callout>
+
+To integrate programmatically, use the Tasks API:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.klenzaa.com/v1/tasks', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      propertyId: 'prop_123abc',
+      type: 'cleaning',
+      scheduledAt: '2024-10-20T14:00:00Z'
+    })
+  });
+  ```
+  ```python
+  import requests
+  response = requests.post('https://api.klenzaa.com/v1/tasks',
+    headers={'Authorization': f'Bearer {YOUR_API_KEY}', 'Content-Type': 'application/json'},
+    json={'propertyId': 'prop_123abc', 'type': 'cleaning', 'scheduledAt': '2024-10-20T14:00:00Z'})
+  ```
+</CodeGroup>
+
+## Inspections and Quality Checks
+
+After cleaning, you run inspections to verify property standards. Upload photos, note issues, and flag items for repair—all from the mobile app.
+
+<Tabs>
+  <Tab title="Dashboard View" icon="layout">
+    Review checklists with pass/fail status and photo evidence.
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Conduct on-site inspections with offline support and instant sync.
+  </Tab>
+</Tabs>
+
+## Repairs Tracking and Inventory Management
+
+You log repair needs during inspections and track vendor assignments. Klenzaa manages inventory for supplies like linens and toiletries, alerting you to low stock.
+
+```mermaid
+graph TD
+    A[Checkout] --> B[Cleaning]
+    B --> C[Inspection]
+    C --> D{Issues Found?}
+    D -- Yes --> E[Log Repair]
+    D -- No --> F[Ready for Guest]
+    E --> G[Assign Vendor]
+    G --> H[Inventory Check]
+    H --> F
+```
+
+<Expandable title="Advanced Inventory Features" default-open="false">
+
+Track usage patterns to predict restocking needs. Integrate with suppliers for automated orders when stock drops below `{threshold}` levels, such as 10 units.
+
+</Expandable>
+
+| Feature | Benefit |
+|---------|---------|
+| Auto-Reordering | Prevents stockouts during peak seasons |
+| Usage Analytics | Identifies high-consumption items |
+| Vendor Integration | One-click purchase orders |
+
+These core concepts work together to guarantee property readiness, saving you time and reducing errors in your STR operations.
